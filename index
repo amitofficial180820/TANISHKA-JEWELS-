@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanishka Jewels — Silver Jewellery Manufacturer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF7F2;
+    --ivory-deep:#F2EDE3;
+    --bronze:#A07D45;
+    --bronze-deep:#7C5E32;
+    --bronze-light:#C5A572;
+    --ink:#1C1A17;
+    --stone:#8B8478;
+    --line:#E5DFD3;
+    --white:#FFFFFF;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.serif{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.28em;
+    font-size:11px;
+    color:var(--bronze-deep);
+    font-weight:500;
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  /* ---------- Sparkle signature ---------- */
+  .spark{
+    display:inline-block;
+    width:14px;height:14px;
+    position:relative;
+  }
+  .spark::before{
+    content:"";
+    position:absolute; inset:0;
+    background:var(--bronze);
+    clip-path:polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  }
+  .spark.lg{width:26px;height:26px;}
+  .spark.white::before{background:var(--ivory);}
+
+  /* ---------- Top utility bar ---------- */
+  .utility-bar{
+    background:var(--ink);
+    color:var(--ivory-deep);
+    text-align:center;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    padding:9px 16px;
+    font-weight:400;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(250,247,242,0.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    max-width:1280px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+  }
+  .logo-mark{
+    display:flex; align-items:center; gap:12px;
+    cursor:pointer;
+  }
+  .logo-mark img{height:46px; display:block;}
+  .logo-text{
+    display:flex; flex-direction:column; line-height:1;
+  }
+  .logo-text .name{
+    font-family:'Cormorant Garamond', serif;
+    font-size:22px; letter-spacing:0.12em; font-weight:600;
+  }
+  .logo-text .sub{
+    font-size:9.5px; letter-spacing:0.32em; color:var(--stone); margin-top:3px;
+  }
+  nav{display:flex; gap:38px; align-items:center;}
+  nav a{
+    font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--ink); position:relative; padding-bottom:4px;
+  }
+  nav a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px;
+    background:var(--bronze); transition:width 0.35s ease;
+  }
+  nav a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--ink);
+    padding:10px 22px;
+    font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
+    transition:all 0.3s ease;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--ivory);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    padding:80px 24px 60px;
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(160,125,69,0.10), transparent 55%),
+      var(--ivory);
+    overflow:hidden;
+  }
+  .hero::before, .hero::after{
+    content:"";
+    position:absolute;
+    border:1px solid var(--line);
+  }
+  .hero::before{
+    width:560px; height:560px; border-radius:50%;
+    top:50%; left:50%; transform:translate(-50%,-52%);
+    opacity:0.6;
+  }
+  .hero::after{
+    width:760px; height:760px; border-radius:50%;
+    top:50%; left:50%; transform:translate(-50%,-52%);
+    opacity:0.35;
+  }
+  .hero-content{position:relative; z-index:2; max-width:760px;}
+  .hero .spark{
+    margin-bottom:22px;
+    animation:pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:0.55; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.15);}
+  }
+  .hero h1{
+    font-size:clamp(40px,6vw,68px);
+    line-height:1.08;
+    margin-bottom:22px;
+    font-weight:500;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--bronze-deep); font-weight:500;
+  }
+  .hero p{
+    font-size:16px; color:var(--stone); line-height:1.8;
+    max-width:520px; margin:0 auto 36px;
+  }
+  .hero-actions{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--ink); color:var(--ivory);
+    padding:16px 36px;
+    font-size:12px; letter-spacing:0.16em; text-transform:uppercase;
+    border:1px solid var(--ink);
+    transition:all 0.3s ease;
+    cursor:pointer;
+  }
+  .btn-primary:hover{background:transparent; color:var(--ink);}
+  .btn-ghost{
+    padding:16px 36px;
+    font-size:12px; letter-spacing:0.16em; text-transform:uppercase;
+    border:1px solid var(--stone);
+    color:var(--ink);
+    transition:all 0.3s ease;
+  }
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  .hero-strip{
+    position:relative; z-index:2;
+    margin-top:64px;
+    display:flex; gap:48px; flex-wrap:wrap; justify-content:center;
+  }
+  .hero-strip .stat{text-align:center;}
+  .hero-strip .stat .num{
+    font-family:'Cormorant Garamond', serif; font-size:30px; color:var(--bronze-deep); font-weight:600;
+  }
+  .hero-strip .stat .lbl{
+    font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:var(--stone); margin-top:4px;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:100px 32px;}
+  .section-inner{max-width:1280px; margin:0 auto;}
+  .section-head{
+    text-align:center; max-width:620px; margin:0 auto 56px;
+  }
+  .section-head .eyebrow{display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:14px;}
+  .section-head .eyebrow .rule{width:28px; height:1px; background:var(--bronze);}
+  .section-head h2{font-size:clamp(30px,4vw,44px); font-weight:500;}
+  .section-head p{color:var(--stone); margin-top:14px; font-size:15px; line-height:1.75;}
+
+  /* ---------- Category Toggle ---------- */
+  .cat-rail-wrap{
+    position:sticky; top:83px; z-index:90;
+    background:var(--ivory);
+    border-bottom:1px solid var(--line);
+    padding:18px 32px;
+  }
+  .cat-rail{
+    max-width:1280px; margin:0 auto;
+    display:flex; gap:10px; overflow-x:auto;
+    scrollbar-width:none; justify-content:center;
+  }
+  .cat-rail::-webkit-scrollbar{display:none;}
+  .cat-pill{
+    flex-shrink:0;
+    padding:11px 24px;
+    border:1px solid var(--line);
+    border-radius:30px;
+    font-size:12px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--stone);
+    background:var(--white);
+    cursor:pointer;
+    transition:all 0.3s ease;
+    white-space:nowrap;
+  }
+  .cat-pill:hover{border-color:var(--bronze-light); color:var(--ink);}
+  .cat-pill.active{
+    background:var(--ink); color:var(--ivory); border-color:var(--ink);
+  }
+
+  /* ---------- Product Grid ---------- */
+  .product-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .product-card{
+    background:var(--ivory);
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:background 0.3s ease;
+  }
+  .product-card:hover{background:var(--white);}
+  .product-img{
+    width:100%; aspect-ratio:1/1.1;
+    background:
+      linear-gradient(135deg, var(--ivory-deep), var(--ivory) 60%);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .product-img img{width:100%; height:100%; object-fit:cover; display:none;}
+  .product-img .ph-mark{
+    font-family:'Cormorant Garamond', serif;
+    font-size:12px; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--line);
+    border:1px dashed var(--line);
+    padding:10px 16px;
+  }
+  .product-tag{
+    position:absolute; top:14px; left:14px;
+    font-size:9.5px; letter-spacing:0.16em; text-transform:uppercase;
+    background:var(--ink); color:var(--ivory);
+    padding:5px 10px;
+  }
+  .product-info{padding:22px 22px 26px;}
+  .product-info .p-cat{
+    font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--stone); margin-bottom:6px;
+  }
+  .product-info .p-name{
+    font-family:'Cormorant Garamond', serif; font-size:21px; font-weight:500; margin-bottom:8px;
+  }
+  .product-meta{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-top:1px solid var(--line); padding-top:12px; margin-top:4px;
+  }
+  .product-meta .wt{font-size:12px; color:var(--stone);}
+  .product-meta .price{font-family:'Cormorant Garamond', serif; font-size:18px; color:var(--bronze-deep); font-weight:600;}
+
+  @media (max-width:1100px){.product-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:780px){.product-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){.product-grid{grid-template-columns:1fr;}}
+
+  /* ---------- Craft / about strip ---------- */
+  .craft{
+    background:var(--ink); color:var(--ivory-deep);
+  }
+  .craft .section-inner{
+    display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+  }
+  .craft .eyebrow{color:var(--bronze-light);}
+  .craft h2{color:var(--ivory); font-size:clamp(28px,3.6vw,40px); margin:14px 0 20px;}
+  .craft p{color:#BDB6A8; line-height:1.9; font-size:15px; margin-bottom:16px;}
+  .craft-visual{
+    aspect-ratio:4/5;
+    border:1px solid rgba(197,165,114,0.35);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .craft-visual::before{
+    content:""; position:absolute; inset:18px;
+    border:1px solid rgba(197,165,114,0.2);
+  }
+  .craft-visual .ph-mark{
+    font-family:'Cormorant Garamond', serif; letter-spacing:0.2em; text-transform:uppercase;
+    font-size:12px; color:rgba(197,165,114,0.6);
+  }
+  .craft-stats{display:flex; gap:0; margin-top:30px; border-top:1px solid rgba(197,165,114,0.25);}
+  .craft-stats .cs{flex:1; padding-top:20px; border-right:1px solid rgba(197,165,114,0.25);}
+  .craft-stats .cs:last-child{border-right:none;}
+  .craft-stats .cs .num{font-family:'Cormorant Garamond', serif; font-size:30px; color:var(--bronze-light); font-weight:600;}
+  .craft-stats .cs .lbl{font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#9A9384; margin-top:4px;}
+
+  @media (max-width:860px){.craft .section-inner{grid-template-columns:1fr; gap:40px;}}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ivory-deep);
+    border-top:1px solid var(--line);
+    padding:70px 32px 30px;
+  }
+  .footer-grid{
+    max-width:1280px; margin:0 auto;
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:50px;
+    padding-bottom:50px; border-bottom:1px solid var(--line);
+  }
+  .footer-brand .logo-text .name{font-size:24px;}
+  .footer-brand p{color:var(--stone); font-size:13.5px; line-height:1.8; margin-top:16px; max-width:280px;}
+  .footer-col h4{
+    font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--ink); margin-bottom:18px;
+  }
+  .footer-col a, .footer-col p{
+    display:block; font-size:13.5px; color:var(--stone); margin-bottom:11px; line-height:1.6;
+  }
+  .footer-col a:hover{color:var(--bronze-deep);}
+  .footer-bottom{
+    max-width:1280px; margin:0 auto; padding-top:26px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:11.5px; color:var(--stone); letter-spacing:0.04em;
+  }
+  @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr; gap:36px;}}
+
+  /* ---------- Modal (Product Detail) ---------- */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(28,26,23,0.55);
+    z-index:200; opacity:0; visibility:hidden;
+    transition:opacity 0.35s ease;
+    display:flex; justify-content:flex-end;
+  }
+  .modal-overlay.open{opacity:1; visibility:visible;}
+  .modal-panel{
+    background:var(--ivory);
+    width:min(560px, 100%);
+    height:100%;
+    overflow-y:auto;
+    transform:translateX(100%);
+    transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    position:relative;
+  }
+  .modal-overlay.open .modal-panel{transform:translateX(0);}
+  .modal-close{
+    position:absolute; top:24px; right:24px; z-index:5;
+    width:38px; height:38px; border-radius:50%;
+    background:var(--white); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:18px; color:var(--ink);
+    transition:all 0.3s ease;
+  }
+  .modal-close:hover{background:var(--ink); color:var(--ivory); border-color:var(--ink);}
+  .modal-img{
+    width:100%; aspect-ratio:1/1;
+    background:linear-gradient(135deg, var(--ivory-deep), var(--ivory) 65%);
+    display:flex; align-items:center; justify-content:center;
+    border-bottom:1px solid var(--line);
+  }
+  .modal-img .ph-mark{
+    font-family:'Cormorant Garamond', serif; letter-spacing:0.2em; text-transform:uppercase;
+    font-size:13px; color:var(--line); border:1px dashed var(--line); padding:14px 22px;
+  }
+  .modal-body{padding:36px 40px 50px;}
+  .modal-body .p-cat{
+    font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--bronze-deep); margin-bottom:10px;
+  }
+  .modal-body h2{font-size:32px; margin-bottom:6px; font-weight:500;}
+  .modal-body .modal-id{font-size:12px; color:var(--stone); margin-bottom:24px;}
+  .modal-price{
+    font-family:'Cormorant Garamond', serif; font-size:30px; color:var(--bronze-deep); font-weight:600;
+    margin-bottom:28px; padding-bottom:24px; border-bottom:1px solid var(--line);
+  }
+  .modal-price span{font-family:'Jost'; font-size:11px; letter-spacing:0.1em; color:var(--stone); display:block; margin-top:4px; font-weight:400;}
+  .spec-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:18px 24px;
+    margin-bottom:28px;
+  }
+  .spec-item .lbl{
+    font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--stone); margin-bottom:5px;
+  }
+  .spec-item .val{font-size:15px; color:var(--ink); font-weight:400;}
+  .modal-desc{
+    font-size:14.5px; line-height:1.85; color:var(--stone); margin-bottom:32px;
+    padding-top:24px; border-top:1px solid var(--line);
+  }
+  .modal-desc strong{color:var(--ink); font-weight:500;}
+  .whatsapp-btn{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    background:#1C1A17; color:var(--ivory);
+    padding:18px; width:100%;
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    border:1px solid var(--ink);
+    transition:all 0.3s ease; cursor:pointer; margin-bottom:14px;
+  }
+  .whatsapp-btn:hover{background:#25D366; border-color:#25D366; color:#fff;}
+  .whatsapp-btn svg{width:18px; height:18px; flex-shrink:0;}
+  .modal-note{font-size:11.5px; color:var(--stone); text-align:center; line-height:1.6;}
+
+  @media (max-width:560px){
+    .modal-body{padding:28px 24px 40px;}
+    .header-inner{padding:14px 18px;}
+    nav{display:none;}
+    .craft .section-inner, .footer-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.show{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="utility-bar">Bespoke Silver Jewellery, Crafted to Order &nbsp;·&nbsp; Wholesale &amp; Exhibition Enquiries Welcome</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-mark" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <img src="logo-placeholder.png" alt="Tanishka Jewels">
+      <div class="logo-text">
+        <span class="name">Tanishka</span>
+        <span class="sub">JEWELS</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#collection">Collection</a>
+      <a href="#craft">Our Craft</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#collection" class="nav-cta">View Collection</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="spark lg"></span>
+    <h1>Pure Silver,<br><em>Precisely</em> Crafted</h1>
+    <p>Tanishka Jewels designs and manufactures sterling silver jewellery — necklaces, rings, earrings and more — finished by hand for retailers, exhibitions and discerning clients.</p>
+    <div class="hero-actions">
+      <a href="#collection" class="btn-primary">Explore the Collection</a>
+      <a href="#contact" class="btn-ghost">Enquire on WhatsApp</a>
+    </div>
+    <div class="hero-strip">
+      <div class="stat"><div class="num">925</div><div class="lbl">Sterling Silver</div></div>
+      <div class="stat"><div class="num">6+</div><div class="lbl">Product Categories</div></div>
+      <div class="stat"><div class="num">100%</div><div class="lbl">Hallmark Assured</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CATEGORY TOGGLE ===================== -->
+<div class="cat-rail-wrap" id="collection">
+  <div class="cat-rail" id="catRail">
+    <div class="cat-pill active" data-cat="all">All Pieces</div>
+    <div class="cat-pill" data-cat="necklace">Necklaces</div>
+    <div class="cat-pill" data-cat="pendant">Pendants</div>
+    <div class="cat-pill" data-cat="ring">Rings</div>
+    <div class="cat-pill" data-cat="earrings">Earrings</div>
+    <div class="cat-pill" data-cat="bangle">Bangles &amp; Bracelets</div>
+    <div class="cat-pill" data-cat="anklet">Anklets</div>
+  </div>
+</div>
+
+<section style="padding-top:56px;">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="rule"></span>THE COLLECTION<span class="rule"></span></div>
+      <h2>Catalogue, By Category</h2>
+      <p>Every piece is available for retail and bulk order. Select a category above, or tap any piece for full specifications.</p>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== CRAFT / ABOUT ===================== -->
+<section class="craft" id="craft">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="eyebrow">SINCE THE WORKSHOP FLOOR</div>
+      <h2>Manufactured In-House, Finished by Hand</h2>
+      <p>Every Tanishka Jewels piece begins as 925 sterling silver, cast and finished in our own workshop before it ever reaches a showcase. We work directly with retailers and exhibition partners, which means consistent purity, transparent weights, and pricing tied to the day's silver rate rather than a markup guess.</p>
+      <p>From a single statement necklace to a full exhibition order, every product carries its true weight, dimensions and craftsmanship details — no surprises at the billing counter.</p>
+      <div class="craft-stats">
+        <div class="cs"><div class="num">925</div><div class="lbl">Hallmark Purity</div></div>
+        <div class="cs"><div class="num">B2B</div><div class="lbl">&amp; Retail Orders</div></div>
+        <div class="cs"><div class="num">Pan-India</div><div class="lbl">Exhibition Supply</div></div>
+      </div>
+    </div>
+    <div class="craft-visual reveal">
+      <span class="ph-mark">[ Workshop / Craftsmanship Image ]</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT / FOOTER ===================== -->
+<section style="padding-bottom:40px;">
+  <div class="section-inner section-head reveal" style="margin-bottom:0;">
+    <div class="eyebrow"><span class="rule"></span>GET IN TOUCH<span class="rule"></span></div>
+    <h2>Place an Order, or Just Ask a Question</h2>
+    <p style="margin-bottom:32px;">For pricing, bulk enquiries or custom designs, message us directly on WhatsApp.</p>
+    <a href="https://wa.me/910000000000?text=Hi%20Tanishka%20Jewels%2C%20I%27d%20like%20to%20enquire%20about%20your%20collection" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px;">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.27a8.9 8.9 0 0 0 4.34 1.13h.01a8.94 8.94 0 0 0 8.93-8.92 8.86 8.86 0 0 0-2.38-5.62Zm-5.55 13.7h-.01a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.8.96.94-2.73-.18-.28a7.42 7.42 0 0 1 11.6-9.12 7.36 7.36 0 0 1 2.18 5.25 7.43 7.43 0 0 1-7.4 7.12Zm4.06-5.56c-.22-.11-1.3-.64-1.5-.71-.2-.07-.35-.11-.5.11-.15.22-.57.71-.7.86-.13.15-.26.16-.48.05-.22-.11-.93-.34-1.77-1.09-.65-.58-1.09-1.3-1.22-1.52-.13-.22-.01-.34.11-.45.11-.11.25-.28.37-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.03-.4-.07-.11-.6-1.44-.82-1.97-.22-.53-.44-.46-.6-.46-.16 0-.34-.02-.52-.02-.18 0-.47.07-.72.34-.25.27-.96.94-.96 2.28 0 1.35.98 2.65 1.12 2.83.13.18 1.84 2.8 4.46 3.82 2.62 1.01 2.62.68 3.09.64.47-.05 1.5-.61 1.71-1.2.21-.59.21-1.1.15-1.2-.06-.1-.22-.16-.45-.27Z"/></svg>
+      Message Us on WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo-text">
+        <span class="name">Tanishka Jewels</span>
+      </div>
+      <p>A silver jewellery manufacturing brand crafting necklaces, rings, earrings and more in 925 sterling silver — for retail, wholesale and exhibition.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#" data-cat="necklace" onclick="filterFromFooter(event)">Necklaces</a>
+      <a href="#" data-cat="ring" onclick="filterFromFooter(event)">Rings</a>
+      <a href="#" data-cat="earrings" onclick="filterFromFooter(event)">Earrings</a>
+      <a href="#" data-cat="bangle" onclick="filterFromFooter(event)">Bangles &amp; Bracelets</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <p>[ Showroom / Workshop Address Placeholder ]</p>
+      <p>Vaishali Nagar, Jaipur, Rajasthan</p>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="https://wa.me/910000000000" target="_blank">WhatsApp: [ Your Number ]</a>
+      <a href="mailto:info@tanishkajewels.com">[ your-email@placeholder.com ]</a>
+      <a href="#" target="_blank">Instagram: [ @placeholder ]</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Tanishka Jewels. All rights reserved.</span>
+    <span>925 Sterling Silver · Hallmark Assured</span>
+  </div>
+</footer>
+
+<!-- ===================== PRODUCT DETAIL MODAL ===================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-panel">
+    <div class="modal-close" id="modalClose">✕</div>
+    <div class="modal-img">
+      <span class="ph-mark">[ Product Image Placeholder ]</span>
+    </div>
+    <div class="modal-body">
+      <div class="p-cat" id="m-cat">CATEGORY</div>
+      <h2 id="m-name">Product Name</h2>
+      <div class="modal-id" id="m-id">SKU: ——</div>
+
+      <div class="modal-price" id="m-price">
+        ₹0
+        <span>Price reflects current silver rate · final price confirmed on WhatsApp</span>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item"><div class="lbl">Net Weight</div><div class="val" id="m-weight">—</div></div>
+        <div class="spec-item"><div class="lbl">Purity</div><div class="val" id="m-purity">925 Sterling Silver</div></div>
+        <div class="spec-item"><div class="lbl">Dimensions</div><div class="val" id="m-dim">—</div></div>
+        <div class="spec-item"><div class="lbl">Finish</div><div class="val" id="m-finish">—</div></div>
+      </div>
+
+      <div class="modal-desc" id="m-desc">Description goes here.</div>
+
+      <a href="#" class="whatsapp-btn" id="m-whatsapp" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.74 13.4L3 21l3.7-1.27a8.9 8.9 0 0 0 4.34 1.13h.01a8.94 8.94 0 0 0 8.93-8.92 8.86 8.86 0 0 0-2.38-5.62Zm-5.55 13.7h-.01a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.8.96.94-2.73-.18-.28a7.42 7.42 0 0 1 11.6-9.12 7.36 7.36 0 0 1 2.18 5.25 7.43 7.43 0 0 1-7.4 7.12Zm4.06-5.56c-.22-.11-1.3-.64-1.5-.71-.2-.07-.35-.11-.5.11-.15.22-.57.71-.7.86-.13.15-.26.16-.48.05-.22-.11-.93-.34-1.77-1.09-.65-.58-1.09-1.3-1.22-1.52-.13-.22-.01-.34.11-.45.11-.11.25-.28.37-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.03-.4-.07-.11-.6-1.44-.82-1.97-.22-.53-.44-.46-.6-.46-.16 0-.34-.02-.52-.02-.18 0-.47.07-.72.34-.25.27-.96.94-.96 2.28 0 1.35.98 2.65 1.12 2.83.13.18 1.84 2.8 4.46 3.82 2.62 1.01 2.62.68 3.09.64.47-.05 1.5-.61 1.71-1.2.21-.59.21-1.1.15-1.2-.06-.1-.22-.16-.45-.27Z"/></svg>
+        Enquire to Order on WhatsApp
+      </a>
+      <div class="modal-note">Tapping this opens WhatsApp with this product's details pre-filled. Replace the placeholder number in the code with your business WhatsApp number.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ============== CONFIG: replace placeholder freely ==============
+  const WHATSAPP_NUMBER = "910000000000"; // <-- put your WhatsApp business number here (with country code, no + or spaces)
+
+  // ============== SAMPLE PRODUCT DATA ==============
+  // Replace "img" with real image URLs/paths when ready. Leave blank for placeholder box.
+  const PRODUCTS = [
+    {id:"NK-101", cat:"necklace", catLabel:"Necklace", name:"Paisley Filigree Necklace", price:8450, weight:"42.5 g", dim:"16 in length, 28mm pendant drop", finish:"Oxidised with high-polish highlights", img:"", desc:"A statement necklace built around a traditional paisley filigree motif, hand-finished for crisp detail. Pairs well with both ethnic and contemporary silhouettes. <strong>Made to order in 925 sterling silver.</strong>"},
+    {id:"NK-102", cat:"necklace", catLabel:"Necklace", name:"Mango Motif Choker", price:6920, weight:"35.0 g", dim:"14 in length, adjustable clasp", finish:"Bright polish", img:"", desc:"A close-fitting choker featuring the classic mango (kairi) motif repeated along the band. Lightweight for daily wear, with a secure adjustable clasp. <strong>Made to order in 925 sterling silver.</strong>"},
+    {id:"NK-103", cat:"necklace", catLabel:"Necklace", name:"Temple Bead Layered Necklace", price:11200, weight:"58.2 g", dim:"18 in length, 3-layer drape", finish:"Antique oxidised", img:"", desc:"Three layered strands of temple-style beads finished in an antique oxidised tone for depth and contrast. A strong piece for festive and bridal counters."},
+    {id:"PD-201", cat:"pendant", catLabel:"Pendant", name:"Sparkle Drop Pendant", price:2150, weight:"6.8 g", dim:"22mm x 14mm, 18in chain included", finish:"High polish", img:"", desc:"A compact teardrop pendant with a faceted finish that catches light from every angle. Comes with a matching fine-link chain."},
+    {id:"PD-202", cat:"pendant", catLabel:"Pendant", name:"Lotus Petal Pendant", price:3480, weight:"9.4 g", dim:"26mm diameter", finish:"Matte with polished edges", img:"", desc:"An open lotus design rendered in a soft matte silver with polished petal edges. Chain sold separately."},
+    {id:"RG-301", cat:"ring", catLabel:"Ring", name:"Mango Filigree Toe Ring (Pair)", price:1640, weight:"4.2 g (pair)", dim:"Adjustable, free size", finish:"Oxidised filigree", img:"", desc:"A left-and-right pair of toe rings carrying the signature mango filigree pattern, fully adjustable for comfortable fit. A best-seller for bridal sets."},
+    {id:"RG-302", cat:"ring", catLabel:"Ring", name:"Classic Band Ring", price:1180, weight:"3.6 g", dim:"Sizes 8–22 available", finish:"Bright polish", img:"", desc:"A clean tapered band, finished bright, designed to be worn solo or stacked. Available across a wide size range."},
+    {id:"RG-303", cat:"ring", catLabel:"Ring", name:"Gemstone Halo Ring", price:2890, weight:"5.1 g", dim:"Sizes 10–20 available", finish:"Polished with stone setting", img:"", desc:"A round gemstone set in a delicate silver halo, raised on a slim band. Stone colour can be customised on bulk orders."},
+    {id:"ER-401", cat:"earrings", catLabel:"Earrings", name:"Jhumka Drop Earrings", price:3260, weight:"11.5 g (pair)", dim:"38mm drop length", finish:"Oxidised with bead detailing", img:"", desc:"Traditional bell-shaped jhumkas with fine bead trim along the rim. A reliable seller across festive and bridal collections."},
+    {id:"ER-402", cat:"earrings", catLabel:"Earrings", name:"Sparkle Stud Earrings", price:980, weight:"3.1 g (pair)", dim:"9mm stud diameter", finish:"High polish", img:"", desc:"Minimal faceted studs for everyday wear, finished to a high polish that mirrors the brand's signature sparkle mark."},
+    {id:"BG-501", cat:"bangle", catLabel:"Bangle", name:"Engraved Kada Bangle", price:14800, weight:"68.0 g", dim:"2.6 in inner diameter", finish:"Hand-engraved, antique finish", img:"", desc:"A substantial kada-style bangle, hand-engraved with a continuous floral border and finished in an antique tone for contrast."},
+    {id:"BG-502", cat:"bangle", catLabel:"Bracelet", name:"Chain-Link Bracelet", price:4150, weight:"16.4 g", dim:"7.5 in length, extendable", finish:"Bright polish", img:"", desc:"A everyday chain-link bracelet with an extender chain for fit flexibility. Pairs well with stacked rings from the same line."},
+    {id:"AK-601", cat:"anklet", catLabel:"Anklet", name:"Ghungroo Anklet (Pair)", price:3920, weight:"24.0 g (pair)", dim:"9 in length, adjustable", finish:"Oxidised with mini ghungroo bells", img:"", desc:"A pair of anklets finished with small ghungroo bells for movement and sound, a staple for festive and bridal wear."}
+  ];
+
+  // ============== RENDER PRODUCT GRID ==============
+  const grid = document.getElementById('productGrid');
+
+  function currency(n){
+    return "₹" + n.toLocaleString('en-IN');
+  }
+
+  function renderGrid(filter){
+    grid.innerHTML = "";
+    const list = filter === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === filter);
+    list.forEach((p, idx) => {
+      const card = document.createElement('div');
+      card.className = 'product-card reveal';
+      card.innerHTML = `
+        <div class="product-img">
+          ${p.img ? `<img src="${p.img}" alt="${p.name}">` : `<span class="ph-mark">[ Image ]</span>`}
+          <div class="product-tag">${p.catLabel}</div>
+        </div>
+        <div class="product-info">
+          <div class="p-cat">${p.id}</div>
+          <div class="p-name">${p.name}</div>
+          <div class="product-meta">
+            <span class="wt">${p.weight}</span>
+            <span class="price">${currency(p.price)}</span>
+          </div>
+        </div>
+      `;
+      card.addEventListener('click', () => openModal(p));
+      grid.appendChild(card);
+      requestAnimationFrame(()=> setTimeout(()=> card.classList.add('show'), idx*40));
+    });
+  }
+
+  renderGrid('all');
+
+  // ============== CATEGORY TOGGLE ==============
+  const pills = document.querySelectorAll('.cat-pill');
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      renderGrid(pill.dataset.cat);
+    });
+  });
+
+  function filterFromFooter(e){
+    e.preventDefault();
+    const cat = e.currentTarget.dataset.cat;
+    document.getElementById('collection').scrollIntoView({behavior:'smooth'});
+    pills.forEach(p => p.classList.toggle('active', p.dataset.cat === cat));
+    renderGrid(cat);
+  }
+
+  // ============== MODAL ==============
+  const overlay = document.getElementById('modalOverlay');
+  const modalImgWrap = document.querySelector('.modal-img');
+
+  function openModal(p){
+    document.getElementById('m-cat').textContent = p.catLabel.toUpperCase();
+    document.getElementById('m-name').textContent = p.name;
+    document.getElementById('m-id').textContent = "SKU: " + p.id;
+    document.getElementById('m-price').innerHTML = currency(p.price) + '<span>Price reflects current silver rate · final price confirmed on WhatsApp</span>';
+    document.getElementById('m-weight').textContent = p.weight;
+    document.getElementById('m-dim').textContent = p.dim;
+    document.getElementById('m-finish').textContent = p.finish;
+    document.getElementById('m-desc').innerHTML = p.desc;
+
+    modalImgWrap.innerHTML = p.img
+      ? `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;">`
+      : `<span class="ph-mark">[ Product Image Placeholder ]</span>`;
+
+    const msg = encodeURIComponent(`Hi Tanishka Jewels, I'm interested in the ${p.name} (SKU: ${p.id}). Could you share more details and availability?`);
+    document.getElementById('m-whatsapp').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeModal(); });
+
+  // ============== SCROLL REVEAL ==============
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('show'); });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
